@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutz – naveo B App | Better Mobility GmbH</title>
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #0f6fff;
+      --accent-light: #e8f1ff;
+      --text: #2d2d2d;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f9fafb;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-tag {
+      background: var(--accent);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    header nav a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    header nav a:hover { color: white; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #16213e 60%, #0f3460 100%);
+      color: white;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .toc {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .toc h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .toc ol {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .toc li a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .toc li a:hover { text-decoration: underline; }
+
+    .section-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      scroll-margin-top: 80px;
+    }
+    .section-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .section-num {
+      background: var(--accent);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .section-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 1.2rem 0 0.5rem;
+    }
+    .section-card p { margin-bottom: 0.75rem; color: var(--text); font-size: 0.97rem; }
+    .section-card p:last-child { margin-bottom: 0; }
+
+    ul.bullet, ol.numbered {
+      padding-left: 1.4rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+    ul.bullet li, ol.numbered li {
+      margin-bottom: 0.35rem;
+      font-size: 0.97rem;
+    }
+
+    .info-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: var(--accent); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .contact-card .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .contact-card strong { display: block; font-size: 0.97rem; margin-bottom: 0.2rem; }
+    .contact-card span, .contact-card a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: block;
+      text-decoration: none;
+    }
+    .contact-card a { color: var(--accent); }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .rights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 540px) { .rights-grid { grid-template-columns: 1fr; } }
+    .right-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .right-item .right-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .right-item p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+    footer a:hover { color: white; }
+    footer .footer-links { margin-bottom: 0.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+
+    .validity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-top: 0.75rem;
+    }
+    .validity::before { content: "✓"; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    naveo B <span class="logo-tag">App</span>
+  </div>
+  <nav>
+    <a href="https://www.bettermobility.de" target="_blank">Better Mobility GmbH ↗</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Datenschutzerklärung</div>
+  <h1>Datenschutz für die naveo B App</h1>
+  <p>Wir nehmen den Schutz Ihrer persönlichen Daten ernst und informieren Sie transparent über Art, Umfang und Zweck der Datenverarbeitung.</p>
+  <div class="validity">Gültig ab 17. Mai 2018 · zuletzt aktualisiert 2025</div>
+</div>
+
+<div class="container">
+
+  <div class="toc">
+    <h2>Inhaltsverzeichnis</h2>
+    <ol class="numbered">
+      <li><a href="#s1">Verantwortliche Stelle und Kontakt</a></li>
+      <li><a href="#s2">Zwecke und Rechtsgrundlagen der Datenverarbeitung</a></li>
+      <li><a href="#s3">Verarbeitete Datenkategorien</a></li>
+      <li><a href="#s4">Empfänger Ihrer Daten</a></li>
+      <li><a href="#s5">Speicherdauer</a></li>
+      <li><a href="#s6">Datenübermittlung in Drittländer</a></li>
+      <li><a href="#s7">Ihre Datenschutzrechte</a></li>
+      <li><a href="#s8">Pflicht zur Datenbergeitstellung</a></li>
+      <li><a href="#s9">Automatisierte Entscheidungsfindung</a></li>
+      <li><a href="#s10">Ergänzende Datenschutzerklärung für naveo B</a></li>
+      <li><a href="#s11">Widerspruchsrecht</a></li>
+    </ol>
+  </div>
+
+  <div class="section-card" id="s1">
+    <h2><span class="section-num">1</span> Verantwortliche Stelle und Kontakt</h2>
+    <p>Verantwortliche Stelle im Sinne des Datenschutzrechts für die naveo B App:</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="label">Verantwortlicher</div>
+        <strong>Better Mobility GmbH</strong>
+        <span>Grüner Weg 24</span>
+        <span>52070 Aachen</span>
+        <a href="mailto:info@bettermobility.de">info@bettermobility.de</a>
+        <a href="tel:+492418943776">+49 241 894377 60</a>
+        <a href="https://www.bettermobility.de" target="_blank">www.bettermobility.de</a>
+      </div>
+      <div class="contact-card">
+        <div class="label">Datenschutzbeauftragter</div>
+        <strong>Datenschutzbeauftragter</strong>
+        <span>Better Mobility GmbH</span>
+        <span>Grüner Weg 24</span>
+        <span>52070 Aachen</span>
+        <a href="mailto:datenschutz@bettermobility.de">datenschutz@bettermobility.de</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card" id="s2">
+    <h2><span class="section-num">2</span> Zwecke und Rechtsgrundlagen der Datenverarbeitung</h2>
+    <p>Wir verarbeiten personenbezogene Daten im Einklang mit der Datenschutz-Grundverordnung (DSGVO), dem Bundesdatenschutzgesetz (BDSG) sowie weiteren anwendbaren Datenschutzvorschriften.</p>
+    <h3>2.1 Vertragserfüllung (Art. 6 Abs. 1 b DSGVO)</h3>
+    <p>Die Verarbeitung personenbezogener Daten erfolgt zur Durchführung unserer Verträge mit Ihnen sowie zur Erbringung von Mobilitätsdienstleistungen über die naveo B App.</p>
+    <h3>2.2 Berechtigte Interessen (Art. 6 Abs. 1 f DSGVO)</h3>
+    <ul class="bullet">
+      <li>Verbesserung und Weiterentwicklung der naveo B App</li>
+      <li>Markt- und Meinungsforschung sowie statistische Auswertungen</li>
+      <li>IT-Sicherheit und Schutz unserer Systeme</li>
+      <li>Geltendmachung und Verteidigung rechtlicher Ansprüche</li>
+      <li>Betrugsprävention und Aufklärung von Straftaten</li>
+    </ul>
+    <h3>2.3 Einwilligung (Art. 6 Abs. 1 a DSGVO)</h3>
+    <p>Für bestimmte Verarbeitungen (z. B. standortbasierte Dienste, personalisierte Benachrichtigungen) holen wir Ihre ausdrückliche Einwilligung ein.</p>
+    <h3>2.4 Gesetzliche Vorgaben (Art. 6 Abs. 1 c DSGVO)</h3>
+    <p>Wir unterliegen verschiedenen rechtlichen Verpflichtungen aus Handels- und Steuergesetzen sowie weiteren behördlichen Vorgaben.</p>
+  </div>
+
+  <div class="section-card" id="s3">
+    <h2><span class="section-num">3</span> Verarbeitete Datenkategorien</h2>
+    <ul class="bullet">
+      <li><strong>Personendaten:</strong> Name, Geburtsdatum, Staatsangehörigkeit, Beruf</li>
+      <li><strong>Kontaktdaten:</strong> Adresse, E-Mail-Adresse, Telefonnummer</li>
+      <li><strong>Nutzungsdaten der App:</strong> Zeitpunkt des Aufrufs, genutzte Funktionen, Suchanfragen</li>
+      <li><strong>Standortdaten:</strong> GPS-Position (nur bei erteilter Einwilligung)</li>
+      <li><strong>Zahlungsdaten:</strong> Zahlungsbestätigungen bei Ticketkäufen</li>
+      <li><strong>Geräteinformationen:</strong> Gerätetyp, Betriebssystem, App-Version, Geräte-ID</li>
+      <li><strong>Fahrthistorie und Transaktionen:</strong> Gekaufte Tickets, genutzte Verbindungen</li>
+    </ul>
+  </div>
+
+  <div class="section-card" id="s4">
+    <h2><span class="section-num">4</span> Empfänger Ihrer Daten</h2>
+    <p>Eine Weitergabe an externe Stellen erfolgt <strong>ausschließlich</strong>:</p>
+    <ul class="bullet">
+      <li>im Zusammenhang mit der Vertragsabwicklung und Bereitstellung der naveo B App</li>
+      <li>zur Erfüllung gesetzlicher Vorgaben</li>
+      <li>an Auftragsverarbeiter (z. B. Cloud-Anbieter, Zahlungsdienstleister, Kartendienste)</li>
+      <li>auf Basis berechtigter Interessen (z. B. an Behörden, Rechtsanwälte, Gerichte)</li>
+    </ul>
+  </div>
+
+  <div class="section-card" id="s5">
+    <h2><span class="section-num">5</span> Speicherdauer</h2>
+    <p>Wir verarbeiten und speichern Ihre Daten für die Dauer unserer Geschäftsbeziehung. Gesetzliche Aufbewahrungspflichten aus HGB und AO können eine Speicherung von bis zu <strong>10 Jahren</strong> erfordern.</p>
+    <div class="info-box">
+      <strong>Hinweis:</strong> Sie können Ihren naveo B Account und alle damit verbundenen Daten jederzeit in den App-Einstellungen löschen lassen.
+    </div>
+  </div>
+
+  <div class="section-card" id="s6">
+    <h2><span class="section-num">6</span> Datenübermittlung in Drittländer</h2>
+    <p>Eine Übermittlung Ihrer Daten an Stellen außerhalb der EU/des EWR erfolgt nur bei Vertragserfüllung, gesetzlicher Verpflichtung, berechtigtem Interesse oder Ihrer Einwilligung. Wir stellen durch geeignete Garantien (z. B. EU-Standardvertragsklauseln) sicher, dass Ihre Rechte angemessen geschützt werden.</p>
+  </div>
+
+  <div class="section-card" id="s7">
+    <h2><span class="section-num">7</span> Ihre Datenschutzrechte</h2>
+    <div class="rights-grid">
+      <div class="right-item">
+        <div class="right-title">📋 Auskunft (Art. 15 DSGVO)</div>
+        <p>Recht auf Auskunft über Ihre bei uns gespeicherten Daten.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">✏️ Berichtigung (Art. 16 DSGVO)</div>
+        <p>Recht auf Berichtigung unzutreffender oder fehlerhafter Daten.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">🗑️ Löschung (Art. 17 DSGVO)</div>
+        <p>Recht auf Löschung, sofern keine Aufbewahrungspflichten entgegenstehen.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">⏸️ Einschränkung (Art. 18 DSGVO)</div>
+        <p>Recht auf Einschränkung der Verarbeitung unter bestimmten Voraussetzungen.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">📤 Datenübertragbarkeit (Art. 20 DSGVO)</div>
+        <p>Recht auf Erhalt Ihrer Daten in einem maschinenlesbaren Format.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">🚫 Widerspruch (Art. 21 DSGVO)</div>
+        <p>Recht auf Widerspruch gegen die Verarbeitung bei besonderen persönlichen Gründen.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">↩️ Widerruf der Einwilligung</div>
+        <p>Jederzeit mit Wirkung für die Zukunft möglich.</p>
+      </div>
+      <div class="right-item">
+        <div class="right-title">⚖️ Beschwerde (Art. 77 DSGVO)</div>
+        <p>Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>
+      </div>
+    </div>
+    <p style="margin-top:1rem;">Anfragen an: <a href="mailto:datenschutz@bettermobility.de" style="color:var(--accent)">datenschutz@bettermobility.de</a></p>
+  </div>
+
+  <div class="section-card" id="s8">
+    <h2><span class="section-num">8</span> Pflicht zur Datenbereitstellung</h2>
+    <p>Sie brauchen nur diejenigen Daten bereitzustellen, die für die Nutzung der naveo B App erforderlich sind. Ohne bestimmte Pflichtangaben (z. B. E-Mail-Adresse bei der Registrierung) können wir Ihnen den vollen Funktionsumfang ggf. nicht bereitstellen.</p>
+  </div>
+
+  <div class="section-card" id="s9">
+    <h2><span class="section-num">9</span> Automatisierte Entscheidungsfindung und Profiling</h2>
+    <p>Wir setzen keine rein automatisierten Entscheidungsverfahren gemäß Art. 22 DSGVO ein. Zur Verbesserung der App nutzen wir anonymisierte Nutzungsanalysen ohne Rückschluss auf einzelne Personen.</p>
+  </div>
+
+  <div class="section-card" id="s10">
+    <h2><span class="section-num">10</span> Ergänzende Datenschutzerklärung für naveo B</h2>
+    <h3>10.1 Registrierung und Nutzerkonto</h3>
+    <p>Für bestimmte App-Funktionen ist eine Registrierung erforderlich. Bei der Registrierung erheben wir Name, E-Mail-Adresse und optional weitere Angaben. Sie können Ihr Konto jederzeit löschen.</p>
+    <h3>10.2 Standortdaten</h3>
+    <p>Mit Ihrer Einwilligung verarbeitet die naveo B App Ihren Standort für nahegelegene Haltestellen und Routenvorschläge. Sie können die Standortfreigabe jederzeit deaktivieren.</p>
+    <h3>10.3 Push-Benachrichtigungen</h3>
+    <p>Nach Ihrer Einwilligung senden wir Push-Benachrichtigungen zu Fahrplanänderungen und Störungen. Die Einwilligung kann jederzeit widerrufen werden.</p>
+    <h3>10.4 Ticketkauf und Zahlungsabwicklung</h3>
+    <p>Zahlungsdaten werden von zertifizierten Zahlungsdienstleistern verarbeitet. Better Mobility GmbH speichert keine vollständigen Zahlungsdaten.</p>
+    <h3>10.5 Nutzungsanalyse</h3>
+    <p>Wir erheben anonymisierte Nutzungsdaten zur Verbesserung der App. Diese enthalten keine personenbezogenen Informationen (Art. 6 Abs. 1 f DSGVO).</p>
+    <h3>10.6 Drittanbieter-Kartendienste</h3>
+    <p>Die naveo B App nutzt Kartendienste (z. B. OpenStreetMap). Beim Laden der Karten wird Ihre IP-Adresse an den jeweiligen Anbieter übertragen (Art. 6 Abs. 1 f DSGVO).</p>
+    <h3>10.7 Technische Daten</h3>
+    <p>Zur Gewährleistung der technischen Funktionsfähigkeit erheben wir Gerätetyp, Betriebssystemversion, App-Version und Absturzberichte zur Fehleranalyse.</p>
+    <div class="info-box">
+      <strong>Kontakt für datenschutzrelevante Anfragen zur naveo B App:</strong><br>
+      Better Mobility GmbH · Grüner Weg 24 · 52070 Aachen<br>
+      <a href="mailto:datenschutz@bettermobility.de" style="color:var(--accent)">datenschutz@bettermobility.de</a>
+    </div>
+  </div>
+
+  <div class="section-card" id="s11">
+    <h2><span class="section-num">11</span> Information über Ihr Widerspruchsrecht (Art. 21 DSGVO)</h2>
+    <p>Sie haben das Recht, jederzeit gegen die Verarbeitung Ihrer Daten auf Basis von Art. 6 Abs. 1 f DSGVO Widerspruch einzulegen, wenn Gründe vorliegen, die sich aus Ihrer besonderen Situation ergeben.</p>
+    <p>Wir verarbeiten Ihre Daten ggf. auch für Direktwerbung. Sofern Sie keine Werbung erhalten möchten, haben Sie jederzeit das Recht, Widerspruch einzulegen.</p>
+    <div class="info-box">
+      <strong>Better Mobility GmbH</strong><br>
+      Grüner Weg 24 · 52070 Aachen<br>
+      <a href="mailto:datenschutz@bettermobility.de" style="color:var(--accent)">datenschutz@bettermobility.de</a> · +49 241 894377 60
+    </div>
+    <p>Unsere Datenschutzerklärung kann sich von Zeit zu Zeit ändern. Alle Änderungen werden auf dieser Seite veröffentlicht.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://www.bettermobility.de/impressum/" target="_blank">Impressum</a>
+    <a href="https://www.bettermobility.de/datenschutz/" target="_blank">Datenschutz Better Mobility</a>
+    <a href="https://www.bettermobility.de/kontakt/" target="_blank">Kontakt</a>
+  </div>
+  <div>© 2025 Better Mobility GmbH · Grüner Weg 24 · 52070 Aachen · <a href="mailto:info@bettermobility.de">info@bettermobility.de</a></div>
+</footer>
+
+</body>
+</html>
